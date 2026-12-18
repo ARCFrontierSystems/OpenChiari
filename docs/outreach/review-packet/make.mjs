@@ -37,6 +37,15 @@ const ORGS = [
     board: 'your Medical Advisory Board',
     why: 'You support patients and families directly, including people living with a syrinx, and the site has a view of Chiari I with a syrinx that I want to be sure is right.',
   },
+  {
+    id: 'tullous',
+    name: 'Micam Tullous, MD',
+    greeting: 'Dear Dr. Tullous',
+    opening: "My name is Matthew Borgfeld. When I was five years old, you operated on me for Chiari malformation. I was too young to remember much of it, but I know I owe you a great deal.",
+    why: "As a pediatric neurosurgeon, you know better than almost anyone what families need to understand before and after Chiari surgery.",
+    ask: "Would you be willing to spend an hour or two looking it over, especially the surgery steps and the pages for parents and children? If you can't, I'd be grateful for the name of a colleague who might.",
+    thanks: "Thank you for considering it, and thank you for the care you gave me all those years ago.",
+  },
 ];
 
 // ---------- Markdown table cells to HTML ----------
@@ -101,13 +110,13 @@ function letter(o) {
   return `<section class="page letter">
 <p class="date">${DATE}</p>
 <p>${o.greeting},</p>
-<p>My name is Matthew Borgfeld. I have Chiari malformation, and I had surgery for it when I was five years old. I was too young to remember much of it. What has stayed with me is how much my parents had to take in at once: an MRI report full of unfamiliar words, a diagnosis most people had never heard of, and a surgery on their child's head.</p>
+<p>${o.opening ?? 'My name is Matthew Borgfeld. I have Chiari malformation, and I had surgery for it when I was five years old. I was too young to remember much of it.'} What has stayed with me is how much my parents had to take in at once: an MRI report full of unfamiliar words, a diagnosis most people had never heard of, and a surgery on their child's head.</p>
 <p>I built <b>Open Chiari</b> (${link('/', 'openchiari.org')}) for people in that position: adults who have just been told they have Chiari I, and parents of children facing surgery. Its centerpiece is a 3D model they can turn and cut open to see the cerebellar tonsils, the skull opening, the flow of spinal fluid, a syrinx, and what decompression surgery changes. Around it are plain-language pages: what the words on an MRI report mean, questions to take to appointments, a symptom diary, help for explaining surgery to a child, and recruiting research studies. The whole site is also in Spanish.</p>
 <p>It is free and will stay free. It has no ads, no accounts and no tracking, and it never tries to diagnose anyone: it explains, and points people back to their own doctors. The code is open source, and the 3D model is free for anyone to use.</p>
 <p>I'm a patient, not a clinician. Every medical sentence on the site is tied to a published source, and I've had each one checked against those sources with AI-assisted reviews. But <b>no medical professional has reviewed the site yet</b>, and the site says so plainly. That's why I'm writing to you.</p>
-<p>${o.why} Would you, or someone from ${o.board}, be willing to spend an hour or two looking it over? The rest of this packet sets out exactly what to look at and the questions where an expert's eye matters most. Comments in any form are welcome: a list of what's wrong, misleading or missing is plenty.</p>
+<p>${o.why} ${o.ask ?? `Would you, or someone from ${o.board}, be willing to spend an hour or two looking it over?`} The rest of this packet sets out exactly what to look at and the questions where an expert's eye matters most. Comments in any form are welcome: a list of what's wrong, misleading or missing is plenty.</p>
 <p>With your permission, the site would credit you by name and role, with the date and exactly what you reviewed. Or it can credit no one by name, if you prefer. I would never describe the site as reviewed or endorsed by you beyond what you agree to in writing.</p>
-<p>Thank you for considering it, and for the work you already do for people with Chiari.</p>
+<p>${o.thanks ?? 'Thank you for considering it, and for the work you already do for people with Chiari.'}</p>
 <p class="sign">Matthew Borgfeld<br>Open Chiari · ${link('/', 'openchiari.org')} · <a href="mailto:hello@openchiari.org">hello@openchiari.org</a></p>
 </section>`;
 }

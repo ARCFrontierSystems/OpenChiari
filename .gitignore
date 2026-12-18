@@ -16,3 +16,7 @@ model/realistic/.venv
 scripts/audit-tmp*
 wrangler.toml
 dataset/
+
+# Review packet: Matthew's private details, and the packet built from them
+docs/outreach/review-packet/private.json
+docs/outreach/review-packet/Open-Chiari-review-packet-tullous.pdf

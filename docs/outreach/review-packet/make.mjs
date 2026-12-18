@@ -2,7 +2,7 @@
 // always matches the site: the evidence tables come from docs/EVIDENCE.md, the model numbers from the Explorer's
 // accuracy panel (src/i18n/en.json). Approved by Matthew on 2026-11-06. Nothing here is sent automatically.
 // Run from the repository root: node docs/outreach/review-packet/make.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -47,6 +47,17 @@ const ORGS = [
     thanks: "Thank you for considering it, and thank you for the care you gave me all those years ago.",
   },
 ];
+
+// Personal details Matthew doesn't want in the public repository (for example, the date of his surgery) live in
+// private.json beside this file, which git ignores: { "<id>": { "opening": "..." } }. Without it, the packets are built
+// from the text above.
+{
+  const privateFile = join(OUT, 'private.json');
+  if (existsSync(privateFile)) {
+    const extra = JSON.parse(readFileSync(privateFile, 'utf8'));
+    for (const o of ORGS) Object.assign(o, extra[o.id] ?? {});
+  }
+}
 
 // ---------- Markdown table cells to HTML ----------
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

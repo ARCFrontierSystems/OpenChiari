@@ -49,12 +49,15 @@ const ORGS = [
 ];
 
 // Personal details Matthew doesn't want in the public repository (for example, the date of his surgery) live in
-// private.json beside this file, which git ignores: { "<id>": { "opening": "..." } }. Without it, the packets are built
-// from the text above.
+// private.json beside this file, which git ignores: { "contact": "reply address", "<id>": { "opening": "..." } }.
+// Without it, the packets are built from the text above, with the site's public address. The PDFs are git-ignored too,
+// since they can carry these details.
+let CONTACT = 'hello@openchiari.org';
 {
   const privateFile = join(OUT, 'private.json');
   if (existsSync(privateFile)) {
     const extra = JSON.parse(readFileSync(privateFile, 'utf8'));
+    if (extra.contact) CONTACT = extra.contact;
     for (const o of ORGS) Object.assign(o, extra[o.id] ?? {});
   }
 }
@@ -128,7 +131,7 @@ function letter(o) {
 <p>${o.why} ${o.ask ?? `Would you, or someone from ${o.board}, be willing to spend an hour or two looking it over?`} The rest of this packet sets out exactly what to look at and the questions where an expert's eye matters most. Comments in any form are welcome: a list of what's wrong, misleading or missing is plenty.</p>
 <p>With your permission, the site would credit you by name and role, with the date and exactly what you reviewed. Or it can credit no one by name, if you prefer. I would never describe the site as reviewed or endorsed by you beyond what you agree to in writing.</p>
 <p>${o.thanks ?? 'Thank you for considering it, and for the work you already do for people with Chiari.'}</p>
-<p class="sign">Matthew Borgfeld<br>Open Chiari · ${link('/', 'openchiari.org')} · <a href="mailto:hello@openchiari.org">hello@openchiari.org</a></p>
+<p class="sign">Matthew Borgfeld<br>Open Chiari · ${link('/', 'openchiari.org')} · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 </section>`;
 }
 
@@ -167,7 +170,7 @@ const ask = `<section class="page">
 <tr><td><b>Helping your child</b>: a picture story for children, parent tips and a school sheet</td><td>${link('/children/')}</td><td>10 min</td></tr>
 </tbody></table>
 <h2>How to reply</h2>
-<p>Reply to Matthew at <a href="mailto:hello@openchiari.org">hello@openchiari.org</a>, in any form, whenever it suits you. There's no deadline, and you're free to say no or stop at any point.</p>
+<p>Reply to Matthew at <a href="mailto:${CONTACT}">${CONTACT}</a>, in any form, whenever it suits you. There's no deadline, and you're free to say no or stop at any point.</p>
 <h2>What happens with your comments</h2>
 <ol>
 <li>Each comment becomes a proposed fix with its source, checked the same way as everything else on the site.</li>
